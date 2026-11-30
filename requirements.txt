@@ -1,0 +1,11 @@
+# Eidolon: Python 3.10+. PyTorch (CUDA) comes from the PC's Python when it has one (run.bat), else install it first.
+omegaconf==2.3.0
+einops
+trimesh
+PyMCubes
+transformers==4.46.3   # 4.x: works with PyTorch 2.6 (5.x wants 2.9)
+huggingface_hub
+onnxruntime
+pillow
+numpy
+

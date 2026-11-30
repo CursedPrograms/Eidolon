@@ -1,0 +1,8 @@
+Eidolon
+Copyright (c) 2026 Farica Kimora, Cursed Entertainment. MIT License (see LICENSE): Eidolon's own code.
+
+tsr/ is TripoSR by Stability AI and Tripo AI (https://github.com/VAST-AI-Research/TripoSR), MIT (tsr/LICENSE-TripoSR),
+changed only to take the surface out with PyMCubes instead of torchmcubes and to import rembg and imageio where
+they are used. Its model (stabilityai/TripoSR on Hugging Face) is MIT too.
+The background remover is U2-Net-p (Qin et al., Apache-2.0), the file rembg publishes.
+app/vendor/ is three.js r160 (MIT, app/vendor/LICENSE-three.txt).

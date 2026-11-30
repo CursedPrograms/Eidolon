@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eidolon</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/" } }
+</script>
+</head>
+<body>
+<aside id="panel">
+  <header class="brand">
+    <img src="logo.png" alt="" class="logo">
+    <div><div class="kicker">ATELIER</div><h1>Eido<span>lon</span></h1><div class="tag">a picture into a 3D model</div></div>
+  </header>
+
+  <h2>THE PICTURE</h2>
+  <label id="drop" class="drop" tabindex="0">
+    <input id="file" type="file" accept="image/*" hidden>
+    <img id="picture" alt="" hidden>
+    <span id="dropText">Drop a picture of one object or character, or click to choose</span>
+  </label>
+  <div class="row cut" id="cutRow" hidden><img id="cutout" alt=""><span class="dim">What the model sees: cut out and centred</span></div>
+  <label class="check"><input type="checkbox" id="removeBg" checked> Remove the background</label>
+
+  <h2>THE MODEL</h2>
+  <label class="slider"><span>Object size</span><output id="foregroundOut"></output>
+    <input type="range" id="foreground" min="0.5" max="1" step="0.01" value="0.85"></label>
+  <p class="hint">How much of the frame the object fills. Lower it if the model comes out cut off.</p>
+  <label class="slider"><span>Detail</span><output id="resolutionOut"></output>
+    <input type="range" id="resolution" min="128" max="384" step="32" value="256"></label>
+  <label class="slider"><span>Threshold</span><output id="thresholdOut"></output>
+    <input type="range" id="threshold" min="5" max="50" step="1" value="25"></label>
+  <p class="hint">Lower: fuller and blobbier. Higher: thinner, with holes in thin parts.</p>
+  <label class="slider"><span>Smoothing</span><output id="smoothOut"></output>
+    <input type="range" id="smooth" min="0" max="10" step="1" value="0"></label>
+  <label class="check"><input type="checkbox" id="colours" checked> Colours</label>
+  <label class="check"><input type="checkbox" id="largest" checked> Only the main piece (drop stray bits)</label>
+  <button id="make" class="primary" disabled>Make the model</button>
+
+  <h2>VIEW</h2>
+  <label class="check"><input type="checkbox" id="spin" checked> Turn slowly</label>
+  <label class="check"><input type="checkbox" id="wire"> Wireframe</label>
+  <label class="check"><input type="checkbox" id="clay"> Clay (no colours)</label>
+
+  <h2>SAVE</h2>
+  <div class="row">
+    <select id="fmt"><option value="glb">GLB (games, Blender, the web)</option><option value="obj">OBJ</option>
+      <option value="stl">STL (3D printing)</option><option value="ply">PLY</option></select>
+  </div>
+  <label class="slider"><span>Height</span><output id="heightOut"></output>
+    <input type="range" id="height" min="0" max="200" step="1" value="0"></label>
+  <input id="name" type="text" value="eidolon" spellcheck="false" aria-label="File name">
+  <button id="save" disabled>Save the model</button>
+
+  <footer class="credit">Eidolon · <a href="https://farica-kimora.github.io/FaricaKimora/" target="_blank" rel="noopener">Farica&#9734;Kimora</a> © Cursed Entertainment</footer>
+</aside>
+<div id="handle" title="Drag to resize"></div>
+<main id="view">
+  <canvas id="canvas"></canvas>
+  <div id="empty">Drop a picture on the left, then <b>Make the model</b>.<br><span class="dim">Drag to turn it, scroll to zoom, right-drag to move.</span></div>
+  <div id="bar"><div id="busy" hidden></div><span id="status">Starting...</span><span id="stats" class="dim"></span></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
