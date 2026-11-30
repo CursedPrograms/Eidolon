@@ -4,6 +4,8 @@
 
 # Eidolon
 
+**Website:** https://cursedprograms.github.io/Eidolon/
+
 **A picture into a 3D model, on your own PC.** Drop in a picture of one object or character and a few seconds later
 it stands in the viewer as a coloured 3D model you can turn round, then save for Blender, a game engine, the web or
 a 3D printer. Part of [Atelier](https://github.com/CursedPrograms/Atelier).
