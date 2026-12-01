@@ -36,6 +36,10 @@ Run `run.bat` (or `run.ps1`, `run.sh`). The first time it makes its own Python e
 already on the PC when it has one, and installs Eidolon's few packages; then it opens http://127.0.0.1:7890.
 `--lan` serves it to other PCs and phones on the network, `--port N` moves it.
 
+To install it, run `install.bat` (or `install.ps1`; `install.sh` on Linux): it copies Eidolon to
+`%LOCALAPPDATA%\Programs\Eidolon` and adds **Atelier - Eidolon** to the Start menu and the Desktop (on Linux, to
+`~/.local/share/eidolon` and the applications menu).
+
 TripoSR's model (about 1.7 GB) is read from `F:\AIModels\triposr` when it's there, or downloads once into `models\`
 (or set `EIDOLON_MODEL_DIR`).
 
