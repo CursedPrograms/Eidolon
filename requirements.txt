@@ -3,7 +3,7 @@ omegaconf==2.3.0
 einops
 trimesh
 PyMCubes
-transformers==4.46.3   # 4.x: works with PyTorch 2.6 (5.x wants 2.9)
+transformers==5.25.0   # 4.x: works with PyTorch 2.6 (5.x wants 2.9)
 huggingface_hub
 onnxruntime
 pillow
